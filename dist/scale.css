@@ -573,3 +573,11 @@ button[disabled].button{opacity:.6;cursor:progress}
 .hal-support .hal-support-email{margin:auto 0 0!important;font-size:15px;color:#d2c5df}
 .hal-support-email a{color:var(--lime);font-weight:800;font-size:18px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .hal-support-email a:hover{color:white}
+.hal-hero .hal-brand-eyebrow{color:var(--lime);font-size:12px;margin-bottom:16px}
+.hal-hero .detail-copy h1{margin-bottom:16px}
+.hal-hero .detail-copy>p.hal-partnership{font-size:18px;color:white;margin-bottom:26px;max-width:none}
+.hal-partnership strong{color:var(--lime)}
+.hal-lockup{display:flex;align-items:center;gap:22px;margin-bottom:30px;flex-wrap:wrap}
+.hal-x{font-size:34px;line-height:1;color:#ffffffaa;font-weight:300}
+.hal-proteus-logo{width:200px;height:auto;filter:brightness(0) invert(1)}
+@media(max-width:600px){.hal-lockup{gap:14px}.hal-x{font-size:26px}.hal-proteus-logo{width:138px}.hal-hero .detail-copy>p.hal-partnership{font-size:16px}}

@@ -197,7 +197,7 @@ def programme(p):
         sports=' · '.join(esc(c['label']) for c in p['contacts'])
         contacts=f'<div class="academy-contacts"><a href="/contact/?programme={quote(p["title"])}"><span>{sports}</span><h3>Express your interest {ARROW}</h3><p>info@proteus.nz</p></a></div>'
         extra=f'<section class="section"><div class="container"><p class="eyebrow">TAKE THE FIRST STEP</p><h2>YOUR JOURNEY.<br><span class="text-purple">LET’S TALK.</span></h2><p class="measure">{esc(p["enquiryGuidance"])}</p>{contacts}</div></section>'
-        extra=f'<section class="detail-next hal-link-band"><div class="container"><div><p class="eyebrow">FOOTBALL · NEW FOR 2027</p><h2>Halswell United Academy.</h2><p>A 33-week football programme for boys and girls, led by Proteus in partnership with Halswell United AFC.</p></div>{button("See the Academy",halswell_academy.ROUTE,"button-primary")}</div></section>'+extra
+        extra=f'<section class="detail-next hal-link-band"><div class="container"><div><p class="eyebrow">FOOTBALL · NEW FOR 2027</p><h2>Proteus Football Academy.</h2><p>A 33-week football programme for boys and girls, in partnership with Halswell United AFC.</p></div>{button("See the Academy",halswell_academy.ROUTE,"button-primary")}</div></section>'+extra
     else: extra=''
     index = PROGRAMMES.index(p)
     next_band = '' if is_academy else f'''<section class="detail-next"><div class="container"><div><p class="eyebrow">LET’S MAKE A PLAN</p><h2>{esc(p['cta'])}.</h2><p>Talk to our team about options, availability and the next steps.</p></div>{button('Start a conversation','/contact/?programme='+quote(p['title']),'button-primary')}</div></section>'''
@@ -259,7 +259,7 @@ for p in PROGRAMMES:
 
 # Carry the existing Proteus policy into the standalone site.
 policy = (ROOT/'privacy_content.html').read_text(encoding='utf-8')
-policy_intro = '<div class="policy-context"><p>This is the existing Proteus Sports Group privacy and cookies policy, covering our website and linked services. '+('Our enquiry form sends your message to our team by email through Web3Forms, a form delivery service; we only use your details to reply.'+(' Expressions of interest for the Halswell United Academy are stored in private Google Sheets that our Academy team uses to manage enquiries.' if ACADEMY_SHEET_URL or ACADEMY_OUTSIDE_SHEET_URL else '') if FORM_ACCESS_KEY else 'Our enquiry form prepares an email draft on your device, which you send through your own email app.')+'</p></div>'
+policy_intro = '<div class="policy-context"><p>This is the existing Proteus Sports Group privacy and cookies policy, covering our website and linked services. '+('Our enquiry form sends your message to our team by email through Web3Forms, a form delivery service; we only use your details to reply.'+(' Expressions of interest for the Proteus Football Academy are stored in private Google Sheets that our Academy team uses to manage enquiries.' if ACADEMY_SHEET_URL or ACADEMY_OUTSIDE_SHEET_URL else '') if FORM_ACCESS_KEY else 'Our enquiry form prepares an email draft on your device, which you send through your own email app.')+'</p></div>'
 write('/privacy-and-cookie-policy/', 'Privacy and cookies policy', 'Proteus Sports Group privacy and cookies policy, including how to contact our team.', '<section class="section"><article class="container policy-article">'+policy_intro+policy+'</article></section>')
 
 # Preserve the former Squarespace entry points while canonical pages use the new routes.
