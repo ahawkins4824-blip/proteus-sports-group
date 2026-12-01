@@ -78,6 +78,41 @@
    800
   ]
  },
+ "halswell-cover": {
+  "width": 1400,
+  "height": 1176,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "halswell-diego": {
+  "width": 713,
+  "height": 987,
+  "variants": [
+   480
+  ]
+ },
+ "halswell-ollie": {
+  "width": 960,
+  "height": 1200,
+  "variants": [
+   480
+  ]
+ },
+ "halswell-squad": {
+  "width": 1400,
+  "height": 466,
+  "variants": [
+   480,
+   800
+  ]
+ },
+ "halswell-united-logo": {
+  "width": 400,
+  "height": 400,
+  "variants": []
+ },
  "holiday": {
   "width": 1400,
   "height": 1050,

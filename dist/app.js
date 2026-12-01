@@ -71,14 +71,16 @@
     applyFilter('all');
   }
 
-  const form = document.getElementById('enquiry-form');
-  if (form) {
+  document.querySelectorAll('#enquiry-form, form[data-enquiry]').forEach((form) => {
+    // The contact page finds its parts by id; forms inside a panel find theirs by data-role.
+    const scope = form.closest('.enquiry-panel') || document;
+    const part = (role, legacyId) => scope.querySelector(`[data-role="${role}"]`) || document.getElementById(legacyId);
     const interest = form.elements.namedItem('interest');
-    const summary = document.getElementById('enquiry-summary');
-    const preview = document.getElementById('enquiry-preview');
-    const emailLink = document.getElementById('enquiry-email');
-    const copyButton = document.getElementById('copy-enquiry');
-    const copyStatus = document.getElementById('copy-status');
+    const summary = part('summary', 'enquiry-summary');
+    const preview = part('preview', 'enquiry-preview');
+    const emailLink = part('email', 'enquiry-email');
+    const copyButton = part('copy', 'copy-enquiry');
+    const copyStatus = part('copy-status', 'copy-status');
     const normalise = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const query = new URLSearchParams(window.location.search);
     const requested = query.get('interest') || query.get('programme');
@@ -95,7 +97,7 @@
       'teacher-aid': 'Teacher Aid',
     };
 
-    if (interest && requested) {
+    if (interest && interest.options && requested) {
       const candidates = [requested, aliases[requested]].filter(Boolean).map(normalise);
       const option = [...interest.options].find((item) =>
         candidates.includes(normalise(item.value)) ||
@@ -106,16 +108,17 @@
     const valueOf = (name) => String(form.elements.namedItem(name)?.value || '').trim();
 
     const accessKey = form.dataset.accessKey || '';
-    const statusLine = document.getElementById('enquiry-status');
-    const sentPanel = document.getElementById('enquiry-sent');
-    const fallbackNote = document.getElementById('enquiry-fallback-note');
+    const sheetUrl = form.dataset.sheetUrl || '';
+    const statusLine = part('status', 'enquiry-status');
+    const sentPanel = part('sent', 'enquiry-sent');
+    const fallbackNote = part('fallback-note', 'enquiry-fallback-note');
     const submitButton = form.querySelector('[type="submit"]');
     const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Shows the prepared message with an "open in your email app" link. Used when direct
     // sending is not switched on, and as the fallback if sending fails.
     const showDraft = (subject, message, afterFailure) => {
-      const recipient = 'info@proteus.nz';
+      const recipient = form.dataset.recipient || 'info@proteus.nz';
       summary.value = message;
       emailLink.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
       if (fallbackNote) fallbackNote.hidden = !afterFailure;
@@ -135,18 +138,20 @@
 
       const selectedInterest = interest?.selectedOptions?.[0]?.textContent.trim() || valueOf('interest');
       const topic = selectedInterest || 'General enquiry';
+      const extras = [...form.querySelectorAll('[data-extra]')].map((el) => [el.dataset.extra, String(el.value || '').trim()]).filter(([, value]) => value);
       const subject = `Website enquiry — ${topic}`;
       const message = [
         'Kia ora Proteus team,',
         '',
         valueOf('message'),
+        ...(extras.length ? ['', ...extras.map(([label, value]) => `${label}: ${value}`)] : []),
         '',
         `Programme: ${topic}`,
         `Name: ${valueOf('name')}`,
         `Email: ${valueOf('email')}`,
       ].join('\n');
 
-      if (!accessKey) {
+      if (!accessKey && !sheetUrl) {
         showDraft(subject, message, false);
         return;
       }
@@ -157,7 +162,23 @@
       if (submitButton) submitButton.disabled = true;
       if (statusLine) statusLine.textContent = 'Sending your enquiry…';
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        // Academy forms can write straight into a Google Sheet (Apps Script web app) so the team
+        // gets one list instead of an email per enquiry. Other forms send through Web3Forms.
+        const response = sheetUrl ? await fetch(sheetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            tab: form.dataset.sheetTab || topic,
+            botcheck: '',
+            fields: {
+              [form.dataset.nameLabel || 'Name']: valueOf('name'),
+              [form.dataset.emailLabel || 'Email']: valueOf('email'),
+              ...Object.fromEntries(extras),
+              ...(form.elements.namedItem('message') ? { Message: valueOf('message') } : {}),
+            },
+          }),
+        }) : await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           signal: controller.signal,
@@ -170,11 +191,12 @@
             replyto: valueOf('email'),
             interest: topic,
             message: valueOf('message'),
+            ...Object.fromEntries(extras),
             botcheck: '',
           }),
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok || !result.success) throw new Error('Enquiry was not accepted');
+        if (!response.ok || !(result.success || result.result === 'success')) throw new Error('Enquiry was not accepted');
         if (statusLine) statusLine.textContent = '';
         preview.hidden = true;
         form.hidden = true;
@@ -204,7 +226,31 @@
         if (copyStatus) copyStatus.textContent = 'Select and copy the enquiry text, then paste it into your email.';
       }
     });
-  }
+  });
+
+  // Tab groups (e.g. the Academy page's two expression-of-interest forms).
+  document.querySelectorAll('[data-tabs]').forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      tabs.forEach((item) => {
+        const on = item === tab;
+        item.setAttribute('aria-selected', String(on));
+        item.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        select(tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length], true);
+      });
+    });
+    select(tabs.find((item) => item.getAttribute('aria-selected') === 'true') || tabs[0]);
+  });
 
   const copyEmail = document.getElementById('copy-email');
   copyEmail?.addEventListener('click', async () => {
