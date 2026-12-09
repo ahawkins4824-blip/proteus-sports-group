@@ -581,3 +581,24 @@ button[disabled].button{opacity:.6;cursor:progress}
 .hal-x{font-size:34px;line-height:1;color:#ffffffaa;font-weight:300}
 .hal-proteus-logo{width:200px;height:auto;filter:brightness(0) invert(1)}
 @media(max-width:600px){.hal-lockup{gap:14px}.hal-x{font-size:26px}.hal-proteus-logo{width:138px}.hal-hero .detail-copy>p.hal-partnership{font-size:16px}}
+.hal-value{background:var(--lavender)}
+.hal-value-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.hal-value-grid li{background:white;border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:16px;min-height:170px}
+.hal-value-icon{width:54px;height:54px;border-radius:50%;background:var(--purple);color:var(--lime);display:grid;place-items:center}
+.hal-value-icon svg{width:26px;height:26px}
+.hal-value-grid strong{font-size:17px;line-height:1.35;color:var(--purple)}
+.hal-value-grid li:first-child{background:var(--purple);border-color:var(--purple)}
+.hal-value-grid li:first-child .hal-value-icon{background:var(--lime);color:var(--purple)}
+.hal-value-grid li:first-child strong{color:white}
+.hal-also{margin-top:36px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.hal-also .eyebrow{font-size:12px;color:var(--purple-light);margin:6px 0 0}
+.hal-also .tick-list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin:0}
+.hal-fees{grid-template-columns:1.35fr 1fr}
+.hal-fee-main{background:#ffffff12}
+.hal-fees .hal-fee-main strong{font-size:clamp(84px,9vw,132px);color:var(--lime)}
+.hal-fee-main span{font-size:18px!important;color:white!important;font-weight:700}
+.hal-fee-total{margin:22px 0 0;font-size:17px;font-weight:700;color:white}
+@media(max-width:1150px){.hal-value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hal-also{grid-template-columns:1fr;gap:10px}.hal-also .tick-list{grid-template-columns:1fr}}
+@media(max-width:600px){.hal-value-grid{gap:10px}.hal-value-grid li{padding:18px 16px;min-height:0;gap:12px}.hal-value-grid strong{font-size:15px}.hal-value-icon{width:44px;height:44px}.hal-value-icon svg{width:22px;height:22px}}
+@media(max-width:900px){.hal-fees{grid-template-columns:1fr}}
