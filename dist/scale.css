@@ -602,3 +602,15 @@ button[disabled].button{opacity:.6;cursor:progress}
 @media(max-width:900px){.hal-also{grid-template-columns:1fr;gap:10px}.hal-also .tick-list{grid-template-columns:1fr}}
 @media(max-width:600px){.hal-value-grid{gap:10px}.hal-value-grid li{padding:18px 16px;min-height:0;gap:12px}.hal-value-grid strong{font-size:15px}.hal-value-icon{width:44px;height:44px}.hal-value-icon svg{width:22px;height:22px}}
 @media(max-width:900px){.hal-fees{grid-template-columns:1fr}}
+.hal-donut-wrap{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
+.hal-donut{width:300px;height:300px;border-radius:50%;display:grid;place-items:center}
+.hal-donut-hole{width:62%;height:62%;border-radius:50%;background:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hal-donut-hole strong{font-family:var(--display);font-size:52px;line-height:.95;color:var(--lime)}
+.hal-donut-hole span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#efe7f6}
+.hal-legend{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.hal-legend li{display:grid;grid-template-columns:16px 1fr auto;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff22}
+.hal-legend i{width:16px;height:16px;border-radius:4px;display:block}
+.hal-legend span{font-size:14px;line-height:1.35;color:#efe7f6}
+.hal-legend b{font-size:14px;color:white;font-variant-numeric:tabular-nums}
+@media(max-width:1150px){.hal-donut-wrap{grid-template-columns:240px 1fr;gap:32px}.hal-donut{width:240px;height:240px}.hal-donut-hole strong{font-size:42px}}
+@media(max-width:600px){.hal-donut-wrap{grid-template-columns:1fr;justify-items:center}.hal-legend{width:100%}}
