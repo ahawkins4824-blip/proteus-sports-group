@@ -46,18 +46,55 @@ STEPS = [
     ('Induction and development', 'Join the programme, receive your kit and connect with your coaches.'),
 ]
 
-FEE_SPLIT = [
-    ('Academy Director', 20.10, '#d7ef70'),
-    ('Team head coaches', 15.65, '#a3d65c'),
-    ('Training surfaces and wet-weather options', 6.45, '#6cc3a0'),
-    ('Dynasty kit: T-shirt and shorts', 6.00, '#5aa9d6'),
-    ('Halswell United winter registration', 9.75, '#2f9e5b'),
-    ('Administration and marketing', 2.25, '#f2a65a'),
-    ('Workshops: S&C, nutrition and mental skills', 1.35, '#f07fa0'),
-    ('Insurance', 1.10, '#ffd36b'),
-    ('Academy Day', 0.20, '#ffffff'),
-    ('Team equipment, video analysis, 360Player and programme delivery', 37.15, '#9a7ad1'),
+FEE_SPLIT = [  # (label, percent, slice colour, label colour on the slice)
+    ('Academy Director', 20.10, '#d8f63a', '#2a1149'),
+    ('Team head coaches', 15.65, '#e7f7a6', '#2a1149'),
+    ('Training surfaces and wet-weather options', 6.45, '#a24de8', '#2a1149'),
+    ('Dynasty kit: T-shirt and shorts', 6.00, '#dcc4f8', '#2a1149'),
+    ('Halswell United winter registration', 9.75, '#5a2793', '#ffffff'),
+    ('Administration and marketing', 2.25, '#9a64d6', '#ffffff'),
+    ('Workshops: S&C, nutrition and mental skills', 1.35, '#c3a0ee', '#2a1149'),
+    ('Insurance', 1.10, '#7438b8', '#ffffff'),
+    ('Academy Day', 0.20, '#a66ae6', '#ffffff'),
+    ('Team equipment, video analysis, 360Player and programme delivery', 37.15, '#dbbcfb', '#2a1149'),
 ]
+
+
+def fee_donut():
+    """The fee breakdown as an SVG ring: large slices labelled inside, small ones by leader lines."""
+    import math
+    cx, cy, ro, ri = 430, 340, 300, 112
+    pt = lambda r, a: (cx + r * math.sin(math.radians(a)), cy - r * math.cos(math.radians(a)))
+    parts, labels, small, at = [], [], [], 0.0
+    for name, v, colour, ink in FEE_SPLIT:
+        a0, a1 = at * 3.6, (at + v) * 3.6
+        large = 1 if a1 - a0 > 180 else 0
+        (x0, y0), (x1, y1) = pt(ro, a0), pt(ro, a1)
+        (x2, y2), (x3, y3) = pt(ri, a1), pt(ri, a0)
+        parts.append(f'<path d="M{x0:.1f} {y0:.1f}A{ro} {ro} 0 {large} 1 {x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}A{ri} {ri} 0 {large} 0 {x3:.1f} {y3:.1f}Z" fill="{colour}"/>')
+        mid = (a0 + a1) / 2
+        if v >= 5:
+            narrow = v < 12
+            lx, ly = pt(244 if narrow else (ro + ri) / 2 + (18 if v > 30 else 6), mid)
+            labels.append(f'<text x="{lx:.1f}" y="{ly + (10 if narrow else 12):.1f}" text-anchor="middle" fill="{ink}" class="hal-donut-big{" hal-donut-mid" if narrow else ""}">{v:.2f}%</text>')
+        else:
+            small.append((mid, v))
+        at += v
+    # small slices: stacked labels to the left, highest slice angle first
+    for k, (mid, v) in enumerate(sorted(small, key=lambda t: -t[0])):
+        px, py = pt(ro + 2, mid)
+        ty = cy + 128 + k * 48
+        tx = cx - 330
+        labels.append(f'<polyline points="{tx + 8},{ty - 7} {tx + 40},{ty - 7} {px:.1f},{py:.1f}" fill="none" stroke="#d9c7f2" stroke-width="1.6"/><text x="{tx}" y="{ty}" text-anchor="end" class="hal-donut-small">{v:.2f}%</text>')
+    summary = '; '.join(f'{n} {v:.2f}%' for n, v, _, _ in FEE_SPLIT)
+    return (f'<svg class="hal-donut-svg" viewBox="40 0 720 690" role="img" aria-label="Where your programme fee goes: {summary}">'
+            f'<circle cx="{cx}" cy="{cy}" r="{ro + 3}" fill="none" stroke="#f1e6ff" stroke-width="5" class="hal-donut-ring"/>'
+            f'<g stroke="#f4ecff" stroke-width="2" stroke-linejoin="round">{"".join(parts)}</g>'
+            f'<circle cx="{cx}" cy="{cy}" r="{ri}" fill="#1f0b3a" stroke="#f4ecff" stroke-width="2"/>'
+            f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" class="hal-donut-centre">100%</text>'
+            f'<text x="{cx}" y="{cy + 44}" text-anchor="middle" class="hal-donut-caption">OF YOUR PROGRAMME</text>'
+            f'<text x="{cx}" y="{cy + 66}" text-anchor="middle" class="hal-donut-caption">FEE</text>'
+            f'{"".join(labels)}</svg>')
 
 VALUE = [
     ('award', 'UEFA A Licence Academy Director'),
@@ -175,12 +212,8 @@ def page(image, button, esc, arrow, check, sends, key_attr, back, outside_attr=N
     tournaments = ''.join(f'<li><span>{esc(a)}</span><strong>{esc(b)}</strong><em>{esc(c)}</em></li>' for a, b, c in TOURNAMENTS)
     partners = ''.join(f'<li>{esc(p)}</li>' for p in PARTNERS)
     gps = ''.join(f'<li><span>{n:02d}</span><div><h3>{esc(t)}</h3><p>{esc(x)}</p></div></li>' for n, (t, x) in enumerate(GPS, 1))
-    stops, at = [], 0.0
-    for _, v, c in FEE_SPLIT:
-        stops.append(f'{c} {at:.2f}% {at + v:.2f}%'); at += v
-    legend = ''.join(f'<li><i style="background:{c}"></i><span>{esc(n)}</span><b>{v:.2f}%</b></li>' for n, v, c in FEE_SPLIT)
-    summary = '; '.join(f'{n} {v:.2f}%' for n, v, _ in FEE_SPLIT)
-    split = f'<div class="hal-split"><div class="hal-split-head"><p class="eyebrow">WHERE YOUR PROGRAMME FEE GOES</p><h3>35.75% goes straight to coaching.</h3><p>The Academy Director and team head coaches take the largest share of every fee.</p></div><div class="hal-donut-wrap"><div class="hal-donut" role="img" aria-label="Where the programme fee goes: {esc(summary, quote=True)}" style="background:conic-gradient({", ".join(stops)})"><div class="hal-donut-hole"><strong>35.75%</strong><span>to coaching</span></div></div><ul class="hal-legend">{legend}</ul></div></div>'
+    legend = ''.join(f'<li><i style="background:{c}"></i><span>{esc(n)}</span><b>{v:.2f}%</b></li>' for n, v, c, _ in FEE_SPLIT)
+    split = f'<div class="hal-split hal-split-v2"><div class="hal-split-head"><p class="eyebrow">WHERE YOUR PROGRAMME FEE GOES</p><h3>35.75% goes straight to coaching.</h3><p>The Academy Director and team head coaches take the largest share of every fee.</p></div><div class="hal-split-chart">{fee_donut()}</div><div class="hal-split-key"><ul class="hal-legend">{legend}</ul><p class="hal-invest"><span>{icon("pulse")}</span>INVESTING IN YOUR DEVELOPMENT</p></div></div>'
     value = ''.join(f'<li><span class="hal-value-icon">{icon(n)}</span><strong>{esc(t)}</strong></li>' for n, t in VALUE)
     glance = ''.join(f'<article><p class="eyebrow">{esc(t)}</p><p>{esc(x)}</p></article>' for t, x in GLANCE)
     club_card = f'<a class="hal-partner-card" href="https://www.hawkfootball.org.nz/" target="_blank" rel="noopener noreferrer">{image("halswell-united-logo", sizes="small")}<div><strong>Halswell United AFC</strong><span>Our club partner. Academy players play their games for Halswell United and follow the club’s pathway into senior football.</span></div></a>'

@@ -614,3 +614,26 @@ button[disabled].button{opacity:.6;cursor:progress}
 .hal-legend b{font-size:14px;color:white;font-variant-numeric:tabular-nums}
 @media(max-width:1150px){.hal-donut-wrap{grid-template-columns:240px 1fr;gap:32px}.hal-donut{width:240px;height:240px}.hal-donut-hole strong{font-size:42px}}
 @media(max-width:600px){.hal-donut-wrap{grid-template-columns:1fr;justify-items:center}.hal-legend{width:100%}}
+.hal-split-v2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head chart" "key chart";column-gap:56px;row-gap:28px;align-items:start;background:radial-gradient(circle at 70% 45%,#5a2a9a 0%,#2a0f4d 42%,#1a0833 75%);border:0;border-radius:18px;padding:56px 52px;margin-top:64px}
+.hal-split-v2 .hal-split-head{grid-area:head}
+.hal-split-v2 .hal-split-chart{grid-area:chart;align-self:center}
+.hal-split-v2 .hal-split-key{grid-area:key}
+.hal-split-v2 .hal-split-head h3{font-size:clamp(38px,4.2vw,62px)}
+.hal-donut-svg{width:100%;height:auto;display:block;overflow:visible}
+.hal-donut-ring{filter:drop-shadow(0 0 22px rgba(196,130,255,.85)) drop-shadow(0 0 60px rgba(150,80,240,.55))}
+.hal-donut-big{font-family:var(--body);font-weight:800;font-size:32px}
+.hal-donut-small{font-family:var(--body);font-weight:700;font-size:21px;fill:#efe4ff}
+.hal-donut-centre{font-family:var(--display);font-weight:800;font-size:84px;fill:#ffffff}
+.hal-donut-caption{font-family:var(--body);font-weight:800;font-size:15px;letter-spacing:.12em;fill:#cdb6f2}
+.hal-split-v2 .hal-legend li{grid-template-columns:22px 1fr auto;padding:10px 0;border-bottom-color:#ffffff1f}
+.hal-split-v2 .hal-legend li:first-child{border-top:1px solid #ffffff1f}
+.hal-split-v2 .hal-legend i{width:22px;height:22px;border-radius:5px}
+.hal-split-v2 .hal-legend span{font-size:15px}
+.hal-split-v2 .hal-legend b{font-size:17px;font-weight:800}
+.hal-invest{display:inline-flex;align-items:center;gap:16px;margin:26px 0 0;padding:10px 26px 10px 10px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff0a;font-size:13px;font-weight:700;letter-spacing:.22em;color:#cdb6f2}
+.hal-invest span{width:34px;height:34px;border-radius:50%;background:#7c4bc0;display:grid;place-items:center;color:#f1e6ff}
+.hal-invest svg{width:18px;height:18px}
+@media(max-width:900px){.hal-split-v2{grid-template-columns:1fr;grid-template-areas:"head" "chart" "key";padding:36px 24px}}
+@media(max-width:600px){.hal-split-v2{padding:28px 16px;margin-top:44px}.hal-invest{letter-spacing:.14em;font-size:12px}}
+.hal-donut-mid{font-size:26px}
+.hal-donut-small{font-size:23px}
