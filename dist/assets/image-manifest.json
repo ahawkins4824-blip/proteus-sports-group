@@ -86,9 +86,14 @@
    800
   ]
  },
- "halswell-diego": {
-  "width": 713,
-  "height": 987,
+ "halswell-crest-white": {
+  "width": 240,
+  "height": 243,
+  "variants": []
+ },
+ "halswell-henry": {
+  "width": 640,
+  "height": 853,
   "variants": [
    480
   ]

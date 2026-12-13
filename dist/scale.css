@@ -637,3 +637,16 @@ button[disabled].button{opacity:.6;cursor:progress}
 @media(max-width:600px){.hal-split-v2{padding:28px 16px;margin-top:44px}.hal-invest{letter-spacing:.14em;font-size:12px}}
 .hal-donut-mid{font-size:26px}
 .hal-donut-small{font-size:23px}
+.hal-returning{margin-top:22px;border:1px solid #d7ef7066;padding:20px 24px;max-width:880px}
+.hal-returning .eyebrow{font-size:12px;color:var(--lime);margin-bottom:8px}
+.hal-returning p:not(.eyebrow){margin:0;font-size:15px;line-height:1.6;color:#e6dcf0}
+.hal-returning strong{color:white}
+.hal-sponsor{background:var(--purple);color:white}
+.hal-sponsor-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:end}
+.hal-sponsor .eyebrow{color:var(--lime)}
+.hal-sponsor h2{color:white;margin:0}
+.hal-sponsor .text-lime{color:var(--lime)}
+.hal-sponsor p:not(.eyebrow){font-size:17px;line-height:1.65;color:#e6dcf0;margin:0 0 18px}
+.hal-sponsor-email{font-size:17px}
+.hal-sponsor-email a{color:var(--lime);font-weight:800;font-size:22px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.hal-sponsor-inner{grid-template-columns:1fr;gap:24px}}
