@@ -650,3 +650,30 @@ button[disabled].button{opacity:.6;cursor:progress}
 .hal-sponsor-email{font-size:17px}
 .hal-sponsor-email a{color:var(--lime);font-weight:800;font-size:22px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.hal-sponsor-inner{grid-template-columns:1fr;gap:24px}}
+.hal-flyer-row{align-items:center}
+.hal-flyer{margin:0;max-width:540px;justify-self:center;width:100%}
+.hal-flyer img{width:100%;height:auto;box-shadow:0 24px 50px #1c122633}
+.hal-whats-on{background:var(--lavender)}
+.hal-camp-facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:8px 0 30px;border-top:1px solid var(--line)}
+.hal-camp-facts>div{padding:14px 0;border-bottom:1px solid var(--line)}
+.hal-camp-facts>div:last-child{grid-column:1/-1}
+.hal-camp-facts dt{font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--purple-light);margin-bottom:4px}
+.hal-camp-facts dd{margin:0;font-size:16px;font-weight:700}
+.hal-small{font-size:13px;color:var(--muted);margin:12px 0 0}
+.hal-invite{background:var(--purple);color:#fff}
+.hal-invite .eyebrow{color:var(--lime)}
+.hal-invite .measure,.hal-invite-note{color:#e0d4eb}
+.hal-invite-note{font-size:15px}
+.hal-invite-note a{color:var(--lime);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.hal-invite-list{list-style:none;padding:0;margin:8px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hal-invite-list li{background:#ffffff12;border-top:3px solid var(--lime);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.hal-invite-list strong{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;line-height:1.1}
+.hal-invite-list span{font-size:14px;color:#e0d4eb;line-height:1.5}
+.hal-devprog{border:1px solid #ffffff38;padding:26px 28px;margin:28px 0}
+.hal-devprog .eyebrow{font-size:12px;margin-bottom:10px}
+.hal-devprog h3{font-size:26px;margin-bottom:10px}
+.hal-devprog>p:not(.eyebrow){font-size:15px;color:#e0d4eb}
+.hal-devprog .tick-list{margin:0}
+.hal-invite .button-row{margin-top:8px}
+@media(max-width:900px){.hal-flyer{max-width:460px}.hal-invite .hal-flyer{order:-1}}
+@media(max-width:600px){.hal-camp-facts,.hal-invite-list{grid-template-columns:1fr}.hal-devprog{padding:20px}.hal-whats-on .button,.hal-invite .button{width:100%}}

@@ -78,6 +78,14 @@
    800
   ]
  },
+ "halswell-camp-flyer": {
+  "width": 1080,
+  "height": 1350,
+  "variants": [
+   480,
+   800
+  ]
+ },
  "halswell-cover": {
   "width": 1400,
   "height": 1176,
@@ -96,6 +104,14 @@
   "height": 853,
   "variants": [
    480
+  ]
+ },
+ "halswell-invitations": {
+  "width": 1080,
+  "height": 1350,
+  "variants": [
+   480,
+   800
   ]
  },
  "halswell-ollie": {
