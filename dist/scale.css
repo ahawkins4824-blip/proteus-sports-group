@@ -677,3 +677,4 @@ button[disabled].button{opacity:.6;cursor:progress}
 .hal-invite .button-row{margin-top:8px}
 @media(max-width:900px){.hal-flyer{max-width:460px}.hal-invite .hal-flyer{order:-1}}
 @media(max-width:600px){.hal-camp-facts,.hal-invite-list{grid-template-columns:1fr}.hal-devprog{padding:20px}.hal-whats-on .button,.hal-invite .button{width:100%}}
+.hal-flyer a{display:block;transition:transform .2s}.hal-flyer a:hover{transform:translateY(-3px)}
