@@ -678,3 +678,19 @@ button[disabled].button{opacity:.6;cursor:progress}
 @media(max-width:900px){.hal-flyer{max-width:460px}.hal-invite .hal-flyer{order:-1}}
 @media(max-width:600px){.hal-camp-facts,.hal-invite-list{grid-template-columns:1fr}.hal-devprog{padding:20px}.hal-whats-on .button,.hal-invite .button{width:100%}}
 .hal-flyer a{display:block;transition:transform .2s}.hal-flyer a:hover{transform:translateY(-3px)}
+.home-event{background:var(--purple);color:#fff;padding:clamp(64px,8vw,112px) 0;position:relative;overflow:hidden}
+.home-event-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.home-event-flyer{display:block;max-width:500px;width:100%;justify-self:center;box-shadow:0 30px 60px #0a001966;transition:transform .25s}
+.home-event-flyer:hover{transform:translateY(-4px) rotate(-.4deg)}
+.home-event-flyer img{width:100%;height:auto;display:block}
+.home-event .eyebrow{color:var(--lime);display:flex;align-items:center;gap:10px}
+.home-event h2{color:#fff;margin-bottom:22px}
+.home-event h2 span{color:var(--lime)}
+.home-event-lead{font-size:18px;line-height:1.6;color:#e6dcf0;max-width:600px;margin:0 0 26px}
+.home-event-facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:0 0 18px;border-top:1px solid #ffffff2e;max-width:600px}
+.home-event-facts>div{padding:14px 0;border-bottom:1px solid #ffffff2e}
+.home-event-facts dt{font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
+.home-event-facts dd{margin:0;font-size:16px;font-weight:700}
+.home-event-note{font-size:15px;color:#e6dcf0;margin:0 0 26px}
+@media(max-width:900px){.home-event-grid{grid-template-columns:1fr}.home-event-flyer{max-width:440px}}
+@media(max-width:600px){.home-event-facts{grid-template-columns:1fr}.home-event .button{width:100%}}
